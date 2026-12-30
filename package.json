@@ -1,0 +1,26 @@
+{
+  "name": "artifactlens",
+  "description": "Preview GitHub Actions upload paths against a local build",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Monika",
+  "type": "module",
+  "bin": {
+    "artifact-lens": "./cli.js"
+  },
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "test": "node --test test.js",
+    "demo": "node cli.js preview example/release.yml --root example --require .well-known/probe.txt --html demo.html"
+  },
+  "dependencies": {
+    "minimatch": "11.0.31",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "jsdom": "31.3.0"
+  }
+}
