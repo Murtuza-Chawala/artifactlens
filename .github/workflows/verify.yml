@@ -1,0 +1,38 @@
+name: Verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci && npm test
+      - name: Preview upload
+        run: |
+          node cli.js preview .github/workflows/verify.yml --step verify:5 --require index.html --strict --json > "$RUNNER_TEMP/preview.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: example-site
+          path: |
+            example/site/
+            !example/site/**/*.map
+          retention-days: 1
+      - uses: actions/download-artifact@v5
+        with:
+          name: example-site
+          path: received
+      - name: Compare downloaded files to the preview
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs'
+          import assert from 'node:assert/strict'
+          const report = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/preview.json'))
+          const paths = report.uploads[0].rows.filter(r=>r.status==='Included').map(r=>r.member).sort()
+          const actual = fs.readdirSync('received',{recursive:true}).filter(p=>fs.statSync('received/'+p).isFile()).sort()
+          assert.deepEqual(paths,['assets/theme.css','index.html'])
+          assert.deepEqual(actual,paths)
+          JS
