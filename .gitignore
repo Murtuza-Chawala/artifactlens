@@ -6,3 +6,6 @@ report.json
 *.log
 .upstream.ts
 .parity.mjs
+
+test-results/
+playwright-report/

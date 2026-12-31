@@ -292,6 +292,7 @@ export async function preview(text, { step, require: required = [] } = {}) {
         conditional: !!(s.if != null || config.if != null),
       };
       try {
+        if (name.includes("$"+"{{"))base.dynamicName=true;
         const version = s.uses.match(/@v([4-7])(?:\.(\d+)(?:\.\d+)?)?$/i);
         if (!version || (version[1] === "4" && Number(version[2]) < 4))
           throw Error(
@@ -299,7 +300,9 @@ export async function preview(text, { step, require: required = [] } = {}) {
           );
         if (version[1] !== "7" && s.with?.archive != null)
           throw Error("The archive input is modeled for v7 only.");
-        uploads.push({ ...base, ...(await scan(s, [...new Set(required)])) });
+        const result=await scan(s,[...new Set(required)])
+        if(base.dynamicName)result.warnings.push("Artifact name is dynamic. File paths are previewed independently.")
+        uploads.push({...base,...result});
       } catch (e) {
         uploads.push({
           ...base,
@@ -319,6 +322,13 @@ export async function preview(text, { step, require: required = [] } = {}) {
     );
   const counts = { Included: 0, Hidden: 0, Excluded: 0, Missing: 0 };
   for (const x of uploads) for (const r of x.rows) counts[r.status]++;
+  const names=new Map()
+  for(const u of uploads){
+    if(u.incomplete||u.dynamicName)continue
+    if(names.has(u.name)){
+      u.warnings.push("Artifact name also used in "+names.get(u.name)+". Check for conflicting uploads or mutually exclusive conditions.")
+    }else names.set(u.name,u.id)
+  }
   const incomplete = uploads.some((x) => x.incomplete);
   const failed = !!counts.Missing || uploads.some((x) => x.invalid);
   return {

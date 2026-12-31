@@ -36,3 +36,22 @@ jobs:
           assert.deepEqual(paths,['assets/theme.css','index.html'])
           assert.deepEqual(actual,paths)
           JS
+      - run: npx playwright install --with-deps chromium
+      - run: npm run browser
+      - run: node benchmark.js && npm run demo && cmp demo.html docs/demo.html
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish ArtifactLens v1.0.0'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish the verified version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp ArtifactLens.html ArtifactLens-Demo.html
+          gh release create v1.0.0 ArtifactLens-Demo.html --target "$GITHUB_SHA" --title "ArtifactLens v1.0.0" --notes-file RELEASE.md

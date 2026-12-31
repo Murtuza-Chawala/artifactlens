@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ArtifactLens · Preview GitHub Actions uploads</title>
+<style>*{box-sizing:border-box}body{font:17px/1.65 system-ui;background:radial-gradient(ellipse at 80% 0,#2d2652,transparent 45%),#101118;color:#f6f5ff;margin:0}main{width:min(92%,1060px);margin:auto}nav{display:flex;align-items:center;gap:22px;padding:28px 0;border-bottom:1px solid #ffffff24}b{margin-right:auto;font-size:20px}a{color:#c5baff;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:clamp(44px,7.4vw,88px);line-height:1.04;letter-spacing:-.065em;margin:18px 0}em{color:#b7a9ff;font-style:normal}small{display:block;margin-top:6vh;color:#85efce;letter-spacing:.13em}p{max-width:660px;color:#c3c4d6}.cta{display:inline-block;background:#c8bcff;color:#17132c;padding:12px 21px;border-radius:12px;font-weight:700;margin:12px 20px 18px 0}img,pre{border:1px solid #ffffff30;border-radius:18px;display:block;width:100%;margin:24px 0}pre{background:#191a26;padding:20px;overflow:auto;font-size:14px}footer{padding:36px 0} @media(max-width:580px){nav{font-size:13px;gap:12px}}</style>
+<main><nav><b>ArtifactLens</b><a href="#start">Install</a><a href="https://github.com/ontaraai1207/artifactlens">GitHub ↗</a></nav>
+<small>LOCAL CLI &nbsp; / &nbsp; GITHUB ACTIONS</small><h1>Know what ships<br><em>before you upload.</em></h1>
+<p>See where each file will land in your artifact. Catch missing dotfiles, trace exclusion rules and stop CI when a required path is absent.</p>
+<a class="cta" href="demo.html">Explore the demo →</a><a href="https://github.com/ontaraai1207/artifactlens/blob/main/BENCHMARKS.md">Check the benchmarks ↗</a>
+<a href="demo.html"><img src="preview.jpg" alt="Sample preview showing two included files and one missing required path"></a>
+<h2 id="start">Try the sample locally</h2><p>Use Node.js 22.14 or newer. Open demo.html after running these commands. Filter by Missing to see why the deployment probe was left out.</p>
+<pre>git clone https://github.com/ontaraai1207/artifactlens.git
+cd artifactlens
+npm ci
+npm run demo</pre>
+<p>The CLI reads build paths locally. It never executes your workflows. Expressions in file paths require manual review.</p><footer><a href="https://github.com/ontaraai1207/artifactlens#check-your-build">Check your own build ↗</a></footer></main></html>

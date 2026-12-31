@@ -237,3 +237,10 @@ test("later rules restore selected files", () => {
   const r = fixture("out/\n!out/assets\nout/assets/a.css");
   assert.ok(r.u.rows.some((x) => x.member === "assets/a.css"));
 });
+test('duplicate names and computed artifact names are visible',async()=>{
+ const {preview}=await import('./lens.js')
+ const steps=['same','same','$'+'{{ matrix.os }}'].map(name=>({uses:'actions/upload-artifact@v7',with:{name,path:'example/site/'}}))
+ const {uploads}=await preview(stringify({jobs:{build:{steps}}}))
+ assert.match(uploads[1].warnings.join(),/conflicting/)
+ assert.match(uploads[2].warnings.join(),/dynamic/)
+})

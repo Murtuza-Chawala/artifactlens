@@ -14,13 +14,15 @@
   },
   "scripts": {
     "test": "node --test test.js",
-    "demo": "node cli.js preview example/release.yml --root example --require .well-known/probe.txt --html demo.html"
+    "demo": "node cli.js preview example/release.yml --root example --require .well-known/probe.txt --html demo.html",
+    "browser": "playwright test"
   },
   "dependencies": {
     "minimatch": "11.0.31",
     "yaml": "2.9.1"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
     "jsdom": "31.3.0"
   }
 }

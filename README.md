@@ -1,5 +1,9 @@
 # ArtifactLens
 
+[Open ArtifactLens](https://ontaraai1207.github.io/artifactlens/) · [Benchmarks](BENCHMARKS.md) · [Releases](https://github.com/ontaraai1207/artifactlens/releases)
+
+![Desktop preview](docs/preview.jpg)
+
 **See which files will ship before you upload a GitHub Actions artifact.**
 
 I built ArtifactLens around a question I kept seeing in GitHub issues. If an upload succeeds, how do you know the next job got every file it needed? One developer [described a failed deployment](https://github.com/actions/upload-artifact/issues/614) after required files were left out. That's the situation the included example recreates.

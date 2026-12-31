@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ArtifactLens · Upload preview</title><style>* {
+  box-sizing: border-box;
+}
+body {
+  --bg: #101118;
+  --panel: #1a1b26;
+  --border: #303240;
+  --text: #f6f5ff;
+  --muted: #b0afc4;
+  --mint: #6ae5ba;
+  --gold: #f4c579;
+  --rose: #ff918e;
+  --lav: #b2a2ff;
+  --well: #14151f;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    15px/1.55 system-ui,
+    sans-serif;
+}
+body.light {
+  --bg: #f6f6fa;
+  --panel: white;
+  --border: #d9dbe5;
+  --text: #212139;
+  --muted: #565974;
+  --mint: #05634a;
+  --gold: #87500c;
+  --rose: #b22639;
+  --lav: #6343bc;
+  --well: #eeeef6;
+}
+main,
+nav {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+nav,
+strong,
+.hero,
+.bar,
+.head,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+nav {
+  height: 80px;
+  border-bottom: 1px solid var(--border);
+}
+strong {
+  margin-right: auto;
+  font-size: 22px;
+  letter-spacing: -1px;
+  gap: 10px;
+}
+button,
+input {
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 11px 15px;
+  font: 600 13px system-ui;
+}
+input {
+  font-weight: 400;
+  width: min(300px, 100%);
+  margin-left: auto;
+}
+input::placeholder {
+  color: var(--muted);
+}
+button,
+summary {
+  cursor: pointer;
+}
+button:hover,
+button[aria-pressed="true"] {
+  border-color: var(--lav);
+  background: color-mix(in srgb, var(--lav) 11%, var(--panel));
+}
+:focus-visible {
+  outline: 3px solid var(--lav);
+  outline-offset: 3px;
+}
+.hero,
+.head,
+footer {
+  justify-content: space-between;
+}
+.hero {
+  padding: 34px 0;
+}
+.hero svg {
+  width: 265px;
+  margin-right: 3%;
+}
+small,
+.facts,
+.local,
+output,
+footer {
+  font:
+    12px/1.7 ui-monospace,
+    monospace;
+  color: var(--muted);
+}
+.hero small {
+  color: var(--lav);
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+h1 {
+  font-size: clamp(44px, 6vw, 69px);
+  letter-spacing: -0.065em;
+  line-height: 1.1;
+  margin: 7px 0 10px;
+}
+p {
+  color: var(--muted);
+  margin: 5px 0;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.metric {
+  text-align: left;
+  padding: 18px 22px;
+  border-radius: 17px;
+  color: var(--muted);
+}
+.Included {
+  --tone: var(--mint);
+}
+.Hidden {
+  --tone: var(--gold);
+}
+.Excluded {
+  --tone: var(--lav);
+}
+.Missing {
+  --tone: var(--rose);
+}
+i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: var(--tone);
+  border-radius: 3px;
+  margin-right: 9px;
+}
+.metric b {
+  display: block;
+  font-size: 36px;
+  letter-spacing: -1px;
+  color: var(--text);
+  margin-top: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.bar {
+  margin: 30px 0 16px;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+output {
+  min-width: 60px;
+  text-align: right;
+}
+article {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  margin: 0 0 20px;
+}
+.head {
+  padding: 20px 24px;
+  flex-wrap: wrap;
+}
+.facts,
+h2,
+pre,
+code,
+small {
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 24px;
+  letter-spacing: -0.8px;
+  margin: 3px 0 0;
+}
+details {
+  padding: 0 24px 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+summary,
+a {
+  color: var(--lav);
+}
+pre {
+  white-space: pre-wrap;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  text-align: left;
+  width: 100%;
+  min-width: 790px;
+  font-size: 13px;
+}
+th,
+td {
+  padding: 15px;
+  border-top: 1px solid var(--border);
+}
+th {
+  font-weight: 600;
+  background: var(--well);
+  color: var(--muted);
+  font-size: 12px;
+}
+th:first-child,
+td:first-child {
+  padding-left: 24px;
+  width: 120px;
+}
+td:nth-child(2),
+td:nth-child(3) {
+  width: 26%;
+}
+td:nth-child(4) {
+  color: var(--muted);
+}
+th:last-child,
+td:last-child {
+  text-align: right;
+  padding-right: 24px;
+  white-space: nowrap;
+}
+code {
+  font:
+    13px/1.6 ui-monospace,
+    monospace;
+}
+.archive :is(td, th):nth-child(2),
+.archive :is(td, th):nth-child(4) {
+  display: none;
+}
+.archive table {
+  min-width: 380px;
+}
+.archive td:nth-child(3) {
+  width: auto;
+}
+.pill {
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 11%, transparent);
+  padding: 5px 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.warning,
+.empty {
+  margin: 12px 24px 18px;
+  overflow-wrap: anywhere;
+}
+.warning {
+  color: var(--gold);
+}
+aside {
+  padding: 15px 0;
+  font-size: 14px;
+  max-width: 850px;
+}
+footer {
+  padding: 18px 0 36px;
+  border-top: 1px solid var(--border);
+  margin-top: 14px;
+}
+@media (max-width: 690px) {
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .hero svg,
+  .local {
+    display: none;
+  }
+  .metric {
+    padding: 12px 16px;
+  }
+  .metric b {
+    font-size: 28px;
+  }
+  .hero {
+    padding: 26px 0;
+  }
+  .bar {
+    margin-top: 20px;
+  }
+  .bar input {
+    order: 3;
+    width: 100%;
+  }
+  output {
+    margin-left: auto;
+  }
+  .head {
+    padding: 16px;
+  }
+  strong {
+    font-size: 20px;
+  }
+}
+</style></head>
+<body>
+<nav><strong><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#6546dc"/><path d="M7 13l11-6 11 6-11 6z" fill="#fff"/><path d="M7 18l11 6 11-6M7 23l11 6 11-6" stroke="#c6bdff" stroke-width="2.5" stroke-linejoin="round"/></svg>ArtifactLens</strong>
+<span class="local">Offline report</span><button id="theme">Light mode</button></nav>
+<main><section class="hero"><div><small>GITHUB ACTIONS &nbsp; / &nbsp; PREVIEW</small><h1>What ships?</h1>
+<p>Action required &nbsp; · &nbsp; 57 B selected before compression</p></div>
+<svg viewBox="0 0 280 140" aria-hidden="true"><defs><pattern id="p" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1" fill="#bcabff" opacity=".35"/></pattern><linearGradient id="g" x2="0.8" y2="1"><stop stop-color="#d4cdff"/><stop offset="1" stop-color="#7051f2"/></linearGradient></defs><rect width="280" height="140" fill="url(#p)"/><g stroke="#aa98ff" stroke-linejoin="round"><path d="M56 92l84-36 84 36-84 37z" fill="#372876"/><path d="M56 70l84-36 84 36-84 37z" fill="#6041ce"/><path d="M56 48l84-36 84 36-84 37z" fill="url(#g)"/></g><path d="M120 48l14 7 27-13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></section>
+<section class="metrics" aria-label="Filter by status"><button class="metric Included" data-filter="Included" aria-pressed="false"><i></i>Included<b>2</b></button><button class="metric Hidden" data-filter="Hidden" aria-pressed="false"><i></i>Hidden<b>1</b></button><button class="metric Excluded" data-filter="Excluded" aria-pressed="false"><i></i>Excluded<b>1</b></button><button class="metric Missing" data-filter="Missing" aria-pressed="false"><i></i>Missing<b>1</b></button></section>
+<div class="bar"><button data-filter="All" aria-pressed="true">All rows</button><button data-filter="Archive" aria-pressed="false">Archive only</button><input type="search" placeholder="Search files or paths" aria-label="Search files or paths"><output aria-live="polite"></output></div>
+<article><div class="head"><div><small>build:2 &nbsp; / &nbsp; actions/upload-artifact@v7</small><h2>website</h2></div><div class="facts">Archive root · site   /   57 B</div></div><details><summary>Upload rules</summary><pre>site/
+!site/**/*.map</pre>Include hidden files · false</details><div class="scroll"><table><thead><tr><th>Status</th><th>Workspace path</th><th>Artifact path</th><th>Reason</th><th>Size</th></tr></thead><tbody><tr data-status="Missing"><td><span class="pill Missing">Missing</span></td><td><code>site/.well-known/probe.txt</code></td><td><code>.well-known/probe.txt</code></td><td>Skipped by the default dotfile rule</td><td>—</td></tr><tr data-status="Included"><td><span class="pill Included">Included</span></td><td><code>site/assets/theme.css</code></td><td><code>assets/theme.css</code></td><td>Matched site/</td><td>22 B</td></tr><tr data-status="Included"><td><span class="pill Included">Included</span></td><td><code>site/index.html</code></td><td><code>index.html</code></td><td>Matched site/</td><td>35 B</td></tr><tr data-status="Hidden"><td><span class="pill Hidden">Hidden</span></td><td><code>site/.well-known/probe.txt</code></td><td><code>—</code></td><td>Skipped by the default dotfile rule</td><td>8 B</td></tr><tr data-status="Excluded"><td><span class="pill Excluded">Excluded</span></td><td><code>site/assets/debug.map</code></td><td><code>—</code></td><td>Excluded by !site/**/*.map</td><td>5 B</td></tr></tbody></table></div><p class="empty" hidden>No matches for this filter.</p></article>
+<aside><b>Reading this report</b><p>Missing counts unmet requirements. The same file can also appear as hidden or excluded. Check the artifact path against the name your next job needs. Review hidden files individually before changing upload rules.</p><p>This is a snapshot of local files. Conditions, build commands and remote runners are not executed. Reports contain paths and workflow patterns.</p></aside>
+<footer>ArtifactLens &nbsp; / &nbsp; 1.0.0 <a href="https://github.com/ontaraai1207/artifactlens" rel="noreferrer">View source ↗</a></footer></main>
+<script>const filters = [...document.querySelectorAll("[data-filter]")];
+const input = document.querySelector("input");
+let active = "All";
+function update() {
+  let n = 0;
+  const query = input.value.trim().toLowerCase();
+  document.body.classList.toggle("archive", active === "Archive");
+  for (const b of filters)
+    b.setAttribute("aria-pressed", b.dataset.filter === active);
+  for (const section of document.querySelectorAll("article")) {
+    let matches = 0;
+    for (const row of section.querySelectorAll("tbody tr")) {
+      const ok =
+        active === "All" ||
+        row.dataset.status === (active === "Archive" ? "Included" : active);
+      row.hidden = !ok || !row.textContent.toLowerCase().includes(query);
+      if (!row.hidden) matches++;
+    }
+    n += matches;
+    section.querySelector(".empty").hidden = matches > 0;
+  }
+  document.querySelector("output").textContent =
+    n + (n === 1 ? " row" : " rows");
+}
+for (const b of filters)
+  b.onclick = () => {
+    active = b.dataset.filter;
+    update();
+  };
+input.oninput = update;
+const theme = document.querySelector("#theme");
+theme.onclick = () => {
+  theme.textContent = document.body.classList.toggle("light")
+    ? "Dark mode"
+    : "Light mode";
+};
+update();
+</script></body></html>
