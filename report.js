@@ -50,6 +50,9 @@ export function summary(report) {
   return lines.map((l) => l.replace(/[\u0000-\u001f\u007f]/g, " ")).join("\n");
 }
 function section(u) {
+  const emptyArchive =
+    !u.rows.some((r) => r.status === "Included") &&
+    u.rows.some((r) => r.status === "Hidden" || r.status === "Excluded");
   const items = u.rows
     .map(
       (r) =>
@@ -101,6 +104,7 @@ function section(u) {
       : "") +
     '<p class="empty" ' +
     (items ? "hidden" : "") +
+    (emptyArchive ? " data-empty-archive" : "") +
     ">" +
     (items
       ? "No matches for this filter."
