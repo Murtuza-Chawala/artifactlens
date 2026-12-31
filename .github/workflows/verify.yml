@@ -39,8 +39,13 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run browser
       - run: node benchmark.js && npm run demo && cmp demo.html docs/demo.html
+      - name: Smoke test the installable CLI
+        run: |
+          npm pack
+          npm install --prefix "$RUNNER_TEMP/installed" --ignore-scripts "./artifactlens-1.0.1.tgz"
+          "$RUNNER_TEMP/installed/node_modules/.bin/artifact-lens" --help
   publish:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish ArtifactLens v1.0.0'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish ArtifactLens v1.0.1'
     needs: verify
     runs-on: ubuntu-latest
     permissions:
@@ -49,9 +54,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - name: Publish the verified version
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp ArtifactLens.html ArtifactLens-Demo.html
-          gh release create v1.0.0 ArtifactLens-Demo.html --target "$GITHUB_SHA" --title "ArtifactLens v1.0.0" --notes-file RELEASE.md
+          npm pack --ignore-scripts
+          sha256sum artifactlens-1.0.1.tgz > SHA256SUMS
+          gh release create v1.0.1 artifactlens-1.0.1.tgz SHA256SUMS ArtifactLens-Demo.html --target "$GITHUB_SHA" --title "ArtifactLens v1.0.1" --notes-file RELEASE.md

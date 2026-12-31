@@ -1,5 +1,9 @@
 # ArtifactLens
 
+**[Try a one-minute task](https://ontaraai1207.github.io/artifactlens/demo.html)** · [Share feedback](https://github.com/ontaraai1207/artifactlens/issues/new?template=feedback.yml) · [First contribution](https://github.com/ontaraai1207/artifactlens/issues/3)
+
+Select Missing, then Archive only. Can you tell why the probe file is absent and where the stylesheet will land?
+
 [Open ArtifactLens](https://ontaraai1207.github.io/artifactlens/) · [Benchmarks](BENCHMARKS.md) · [Releases](https://github.com/ontaraai1207/artifactlens/releases)
 
 ![Desktop preview](docs/preview.jpg)
@@ -33,6 +37,17 @@ Open the generated `demo.html` locally. Try the **Missing** filter, then **Archi
 | site/.well-known/probe.txt | Hidden and also required, so the requirement fails |
 
 Review the staged files before enabling hidden files. A dedicated staging folder containing only intended files is often easier to check. Never include private configuration just to satisfy one requirement.
+
+## Install the CLI from GitHub
+
+Install the command in a project with Node 22.14+ and npm. This downloads the versioned package directly from GitHub Releases.
+
+~~~sh
+npm install --save-dev https://github.com/ontaraai1207/artifactlens/releases/download/v1.0.1/artifactlens-1.0.1.tgz
+npx --no-install artifact-lens --help
+~~~
+
+[Contributor guide](CONTRIBUTING.md) · [Report a bug](https://github.com/ontaraai1207/artifactlens/issues/new?template=bug.yml)
 
 ## Check your build
 

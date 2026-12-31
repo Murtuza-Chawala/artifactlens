@@ -8,16 +8,27 @@ function update() {
   for (const b of filters)
     b.setAttribute("aria-pressed", b.dataset.filter === active);
   for (const section of document.querySelectorAll("article")) {
+    const rows = section.querySelectorAll("tbody tr");
     let matches = 0;
-    for (const row of section.querySelectorAll("tbody tr")) {
+    let inFilter = 0;
+    for (const row of rows) {
       const ok =
         active === "All" ||
         row.dataset.status === (active === "Archive" ? "Included" : active);
+      if (ok) inFilter++;
       row.hidden = !ok || !row.textContent.toLowerCase().includes(query);
       if (!row.hidden) matches++;
     }
     n += matches;
-    section.querySelector(".empty").hidden = matches > 0;
+    const empty = section.querySelector(".empty");
+    empty.hidden = matches > 0;
+    if (!matches && rows.length) {
+      if (active === "Archive" && empty.hasAttribute("data-empty-archive"))
+        empty.textContent = "No files in this archive. Check Hidden and Excluded.";
+      else if (query && inFilter)
+        empty.textContent = "No files match your search.";
+      else empty.textContent = "No matches for this filter.";
+    }
   }
   document.querySelector("output").textContent =
     n + (n === 1 ? " row" : " rows");

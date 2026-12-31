@@ -324,6 +324,7 @@ footer {
     font-size: 20px;
   }
 }
+footer {flex-wrap:wrap}
 </style></head>
 <body>
 <nav><strong><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#6546dc"/><path d="M7 13l11-6 11 6-11 6z" fill="#fff"/><path d="M7 18l11 6 11-6M7 23l11 6 11-6" stroke="#c6bdff" stroke-width="2.5" stroke-linejoin="round"/></svg>ArtifactLens</strong>
@@ -336,7 +337,7 @@ footer {
 <article><div class="head"><div><small>build:2 &nbsp; / &nbsp; actions/upload-artifact@v7</small><h2>website</h2></div><div class="facts">Archive root · site   /   57 B</div></div><details><summary>Upload rules</summary><pre>site/
 !site/**/*.map</pre>Include hidden files · false</details><div class="scroll"><table><thead><tr><th>Status</th><th>Workspace path</th><th>Artifact path</th><th>Reason</th><th>Size</th></tr></thead><tbody><tr data-status="Missing"><td><span class="pill Missing">Missing</span></td><td><code>site/.well-known/probe.txt</code></td><td><code>.well-known/probe.txt</code></td><td>Skipped by the default dotfile rule</td><td>—</td></tr><tr data-status="Included"><td><span class="pill Included">Included</span></td><td><code>site/assets/theme.css</code></td><td><code>assets/theme.css</code></td><td>Matched site/</td><td>22 B</td></tr><tr data-status="Included"><td><span class="pill Included">Included</span></td><td><code>site/index.html</code></td><td><code>index.html</code></td><td>Matched site/</td><td>35 B</td></tr><tr data-status="Hidden"><td><span class="pill Hidden">Hidden</span></td><td><code>site/.well-known/probe.txt</code></td><td><code>—</code></td><td>Skipped by the default dotfile rule</td><td>8 B</td></tr><tr data-status="Excluded"><td><span class="pill Excluded">Excluded</span></td><td><code>site/assets/debug.map</code></td><td><code>—</code></td><td>Excluded by !site/**/*.map</td><td>5 B</td></tr></tbody></table></div><p class="empty" hidden>No matches for this filter.</p></article>
 <aside><b>Reading this report</b><p>Missing counts unmet requirements. The same file can also appear as hidden or excluded. Check the artifact path against the name your next job needs. Review hidden files individually before changing upload rules.</p><p>This is a snapshot of local files. Conditions, build commands and remote runners are not executed. Reports contain paths and workflow patterns.</p></aside>
-<footer>ArtifactLens &nbsp; / &nbsp; 1.0.0 <a href="https://github.com/ontaraai1207/artifactlens" rel="noreferrer">View source ↗</a></footer></main>
+<footer>ArtifactLens &nbsp; / &nbsp; 1.0.1 <a href="https://github.com/ontaraai1207/artifactlens/issues/new?template=feedback.yml" target="_blank" rel="noreferrer">Share feedback ↗</a> <a href="https://github.com/ontaraai1207/artifactlens/issues/3" target="_blank" rel="noreferrer">First issue ↗</a> <a href="https://github.com/ontaraai1207/artifactlens" rel="noreferrer">View source ↗</a></footer></main>
 <script>const filters = [...document.querySelectorAll("[data-filter]")];
 const input = document.querySelector("input");
 let active = "All";
@@ -347,16 +348,27 @@ function update() {
   for (const b of filters)
     b.setAttribute("aria-pressed", b.dataset.filter === active);
   for (const section of document.querySelectorAll("article")) {
+    const rows = section.querySelectorAll("tbody tr");
     let matches = 0;
-    for (const row of section.querySelectorAll("tbody tr")) {
+    let inFilter = 0;
+    for (const row of rows) {
       const ok =
         active === "All" ||
         row.dataset.status === (active === "Archive" ? "Included" : active);
+      if (ok) inFilter++;
       row.hidden = !ok || !row.textContent.toLowerCase().includes(query);
       if (!row.hidden) matches++;
     }
     n += matches;
-    section.querySelector(".empty").hidden = matches > 0;
+    const empty = section.querySelector(".empty");
+    empty.hidden = matches > 0;
+    if (!matches && rows.length) {
+      if (active === "Archive" && empty.hasAttribute("data-empty-archive"))
+        empty.textContent = "No files in this archive. Check Hidden and Excluded.";
+      else if (query && inFilter)
+        empty.textContent = "No files match your search.";
+      else empty.textContent = "No matches for this filter.";
+    }
   }
   document.querySelector("output").textContent =
     n + (n === 1 ? " row" : " rows");

@@ -165,6 +165,47 @@ test("report will not overwrite a file", () => {
   assert.equal(run(["preview", "w.yml", "--html", "out/a.txt"], dir).status, 2);
   assert.equal(readFileSync(join(dir, "out/a.txt"), "utf8"), original);
 });
+test("Archive only distinguishes an empty selection from a search miss", async () => {
+  const { preview } = await import("./lens.js");
+  const steps = [
+    "example/site/",
+    "example/site/.well-known/",
+    "example/site/assets/\n!example/site/assets/**",
+    "example/not-found/",
+    "",
+  ].map((path, i) => ({
+    uses: "actions/upload-artifact@v7",
+    with: { name: `upload-${i}`, path },
+  }));
+  const report = await preview(stringify({ jobs: { build: { steps } } }));
+  const dom = new JSDOM(dashboard(report), { runScripts: "dangerously" });
+  const d = dom.window.document;
+  const [normal, hidden, excluded, missing, incomplete] = d.querySelectorAll(".empty");
+  const input = d.querySelector("input");
+  d.querySelector('[data-filter="Archive"]').click();
+  assert.equal(normal.hidden, true);
+  for (const empty of [hidden, excluded]) {
+    assert.equal(empty.hidden, false);
+    assert.match(empty.textContent, /Hidden.*Excluded/);
+  }
+
+  input.value = "not-in-this-report";
+  input.dispatchEvent(new dom.window.Event("input"));
+  assert.equal(normal.hidden, false);
+  assert.match(normal.textContent, /search/);
+  assert.match(hidden.textContent, /Hidden.*Excluded/);
+  assert.match(excluded.textContent, /Hidden.*Excluded/);
+  assert.equal(missing.textContent, "No matching files.");
+  assert.match(incomplete.textContent, /Resolve the warning/);
+  assert.equal(d.querySelector("output").textContent, "0 rows");
+
+  d.querySelector('[data-filter="All"]').click();
+  assert.match(hidden.textContent, /search/);
+  input.value = "";
+  input.dispatchEvent(new dom.window.Event("input"));
+  assert.equal(hidden.hidden, true);
+  dom.window.close();
+});
 test("offline dashboard filters, search, escaping and theme", () => {
   const r = fixture("out", { name: "<img src=x>" });
   const dom = new JSDOM(dashboard(r), { runScripts: "dangerously" });
